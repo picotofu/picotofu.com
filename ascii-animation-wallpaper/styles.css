@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+  --bg: #080706;
+  --fg: #d9c2a8;
+  --panel-bg: rgba(16, 15, 18, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --accent: #ff9d3b;
+  --accent-soft: rgba(255, 157, 59, 0.18);
+  --accent-border: rgba(255, 157, 59, 0.34);
+  --accent-text: #ffd5a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Scene-specific static atmospheric glow behind the canvas */
+body[data-wallpaper-mode="fireplace"] {
+  --bg: #080706;
+  --accent: #ff9d3b;
+  --accent-soft: rgba(255, 157, 59, 0.14);
+  --accent-border: rgba(255, 157, 59, 0.32);
+  --accent-text: #ffd5a1;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(255, 108, 28, 0.16), rgba(145, 36, 10, 0.07) 36%, rgba(8, 7, 6, 0) 70%),
+    var(--bg);
+}
+
+body[data-wallpaper-mode="snow"] {
+  --bg: #070b12;
+  --accent: #8ec5ff;
+  --accent-soft: rgba(142, 197, 255, 0.14);
+  --accent-border: rgba(142, 197, 255, 0.32);
+  --accent-text: #d7ecff;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(120, 165, 220, 0.14), rgba(30, 52, 86, 0.08) 45%, rgba(7, 11, 18, 0) 75%),
+    radial-gradient(ellipse at 50% 100%, rgba(175, 205, 240, 0.12), rgba(7, 11, 18, 0) 50%),
+    var(--bg);
+}
+
+body[data-wallpaper-mode="rain"] {
+  --bg: #06090f;
+  --accent: #7da6e0;
+  --accent-soft: rgba(125, 166, 224, 0.14);
+  --accent-border: rgba(125, 166, 224, 0.32);
+  --accent-text: #cfe2ff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(82, 112, 160, 0.18), rgba(20, 32, 52, 0.08) 46%, rgba(6, 9, 15, 0) 76%),
+    linear-gradient(180deg, #0b111c 0%, #06090f 68%, #04060a 100%);
+}
+
+body[data-wallpaper-mode="aurora"] {
+  --bg: #040811;
+  --accent: #4ae3b5;
+  --accent-soft: rgba(74, 227, 181, 0.14);
+  --accent-border: rgba(74, 227, 181, 0.34);
+  --accent-text: #c7ffee;
+  background:
+    radial-gradient(ellipse at 45% 24%, rgba(56, 214, 168, 0.12), rgba(76, 56, 150, 0.08) 42%, rgba(4, 8, 17, 0) 74%),
+    linear-gradient(180deg, #060c1a 0%, #040811 72%, #03050a 100%);
+}
+
+body[data-wallpaper-mode="fireflies"] {
+  --bg: #050907;
+  --accent: #e5d96b;
+  --accent-soft: rgba(229, 217, 107, 0.14);
+  --accent-border: rgba(229, 217, 107, 0.32);
+  --accent-text: #f9f3b8;
+  background:
+    radial-gradient(ellipse at 50% 82%, rgba(72, 118, 56, 0.14), rgba(24, 48, 28, 0.06) 44%, rgba(5, 9, 7, 0) 74%),
+    linear-gradient(180deg, #060a0e 0%, #050907 70%, #040705 100%);
+}
+
+body[data-wallpaper-mode="ocean"] {
+  --bg: #040812;
+  --accent: #90b8f0;
+  --accent-soft: rgba(144, 184, 240, 0.14);
+  --accent-border: rgba(144, 184, 240, 0.34);
+  --accent-text: #dcebff;
+  background:
+    radial-gradient(circle at 68% 18%, rgba(190, 214, 248, 0.13), rgba(40, 74, 128, 0.07) 36%, rgba(4, 8, 18, 0) 70%),
+    linear-gradient(180deg, #060d1c 0%, #040812 52%, #050e1c 100%);
+}
+
+body[data-wallpaper-mode="sakura"] {
+  --bg: #0b070c;
+  --accent: #e89cb8;
+  --accent-soft: rgba(232, 156, 184, 0.14);
+  --accent-border: rgba(232, 156, 184, 0.34);
+  --accent-text: #ffdbe8;
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(195, 112, 148, 0.12), rgba(74, 34, 58, 0.06) 46%, rgba(11, 7, 12, 0) 76%),
+    linear-gradient(180deg, #100912 0%, #0b070c 72%, #080509 100%);
+}
+
+body[data-wallpaper-mode="meteor"] {
+  --bg: #04050a;
+  --accent: #a6c4ff;
+  --accent-soft: rgba(166, 196, 255, 0.14);
+  --accent-border: rgba(166, 196, 255, 0.34);
+  --accent-text: #dde9ff;
+  background:
+    radial-gradient(ellipse at 32% 38%, rgba(84, 112, 178, 0.11), rgba(34, 42, 78, 0.05) 45%, rgba(4, 5, 10, 0) 74%),
+    var(--bg);
+}
+
+body[data-wallpaper-mode="koi"] {
+  --bg: #040e0e;
+  --accent: #ff8c52;
+  --accent-soft: rgba(255, 140, 82, 0.14);
+  --accent-border: rgba(255, 140, 82, 0.34);
+  --accent-text: #ffd6bf;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(28, 92, 82, 0.18), rgba(10, 42, 40, 0.09) 48%, rgba(4, 14, 14, 0) 78%),
+    var(--bg);
+}
+
+/* Full-viewport ambient wallpaper mount */
+#wallpaper-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+#wallpaper-bg canvas.ascii-wallpaper {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle floating vertical POC HUD panel (exclude when embedding engine elsewhere) */
+.hud {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 148px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: rgba(235, 232, 228, 0.88);
+  opacity: 0.42;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.hud:hover,
+.hud:focus-within {
+  opacity: 1;
+  border-color: var(--accent-border);
+}
+
+.hud-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.hud-sep {
+  width: 100%;
+  height: 1px;
+  margin: 2px 0;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.hud button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  cursor: pointer;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(238, 238, 240, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hud label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 2px 2px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hud button:hover,
+.hud button.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.hud button[hidden] {
+  display: none;
+}
+
+.hud input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.hud-dim {
+  opacity: 0.72;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}

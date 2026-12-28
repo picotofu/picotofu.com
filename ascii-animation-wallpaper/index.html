@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASCII Animation Wallpaper</title>
+  <meta name="description" content="Zero-dependency HTML5 canvas ASCII ambient wallpaper collection with 9 animated scenes." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-wallpaper-mode="fireflies">
+  <div id="wallpaper-bg" aria-hidden="true"></div>
+
+  <div class="hud" role="region" aria-label="ASCII Animation Wallpaper controls">
+    <div id="mode-list" class="hud-group" role="group" aria-label="Scene mode"></div>
+
+    <span class="hud-sep" aria-hidden="true"></span>
+
+    <button id="toggle-run" type="button">Pause</button>
+    <button id="toggle-color" type="button">Color: On</button>
+
+    <label>
+      <span id="intensity-label" class="hud-dim">Swarm</span>
+      <input id="intensity" type="range" min="0.3" max="2.6" step="0.05" value="1.0" />
+    </label>
+
+    <button id="trigger-action" type="button">Pulse</button>
+  </div>
+
+  <script type="module">
+    import { createAsciiWallpaper } from './engine.js';
+    import { SCENES, SCENE_LIST } from './scenes/index.js';
+
+    const MODE_META = Object.fromEntries(SCENE_LIST.map((m) => [m.id, m]));
+    const modeList = document.getElementById('mode-list');
+
+    for (const meta of SCENE_LIST) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.mode = meta.id;
+      btn.textContent = meta.name;
+      modeList.appendChild(btn);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('mode');
+    const initialMode = MODE_META[requested] ? requested : 'fireflies';
+
+    const wallpaper = createAsciiWallpaper('#wallpaper-bg', {
+      mode: initialMode,
+      scenes: SCENES,
+      cols: 86,
+      rows: 34,
+      fontSize: 14,
+      fps: 20,
+      intensity: 1.0,
+      windStrength: 0.9,
+      color: true,
+    });
+
+    const modeButtons = modeList.querySelectorAll('button[data-mode]');
+    const btnRun = document.getElementById('toggle-run');
+    const btnColor = document.getElementById('toggle-color');
+    const btnTrigger = document.getElementById('trigger-action');
+    const intensityLabel = document.getElementById('intensity-label');
+    const rangeIntensity = document.getElementById('intensity');
+
+    function syncHud(mode) {
+      const meta = MODE_META[mode] || SCENE_LIST[0];
+      intensityLabel.textContent = meta.label;
+      btnTrigger.textContent = meta.action;
+      for (const b of modeButtons) {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      }
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('mode', mode);
+      window.history.replaceState(null, '', nextUrl);
+    }
+
+    for (const btn of modeButtons) {
+      btn.addEventListener('click', () => {
+        wallpaper.setMode(btn.dataset.mode);
+        syncHud(btn.dataset.mode);
+      });
+    }
+
+    btnRun.addEventListener('click', () => {
+      if (wallpaper.getState().running) {
+        wallpaper.stop();
+        btnRun.textContent = 'Play';
+      } else {
+        wallpaper.start();
+        btnRun.textContent = 'Pause';
+      }
+    });
+
+    btnColor.addEventListener('click', () => {
+      const next = !wallpaper.getState().options.color;
+      wallpaper.setOptions({ color: next });
+      btnColor.textContent = 'Color: ' + (next ? 'On' : 'Off');
+    });
+
+    rangeIntensity.addEventListener('input', () => {
+      wallpaper.setOptions({ intensity: parseFloat(rangeIntensity.value) });
+    });
+
+    btnTrigger.addEventListener('click', () => {
+      wallpaper.trigger();
+    });
+
+    syncHud(wallpaper.getState().mode);
+  </script>
+</body>
+</html>
