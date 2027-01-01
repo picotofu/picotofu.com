@@ -7,6 +7,7 @@ import { createOceanScene, meta as oceanMeta } from './ocean.js';
 import { createSakuraScene, meta as sakuraMeta } from './sakura.js';
 import { createMeteorScene, meta as meteorMeta } from './meteor.js';
 import { createKoiScene, meta as koiMeta } from './koi.js';
+import { createFireworksScene, meta as fireworksMeta } from './fireworks.js';
 
 export {
   createFireplaceScene,
@@ -18,6 +19,7 @@ export {
   createSakuraScene,
   createMeteorScene,
   createKoiScene,
+  createFireworksScene,
 };
 
 export const SCENES = {
@@ -30,6 +32,7 @@ export const SCENES = {
   sakura: createSakuraScene,
   meteor: createMeteorScene,
   koi: createKoiScene,
+  fireworks: createFireworksScene,
 };
 
 export const SCENE_LIST = [
@@ -42,4 +45,5 @@ export const SCENE_LIST = [
   sakuraMeta,
   meteorMeta,
   koiMeta,
+  fireworksMeta,
 ];

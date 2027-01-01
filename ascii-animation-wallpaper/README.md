@@ -1,6 +1,6 @@
 # ASCII Animation Wallpaper
 
-Zero-dependency HTML5 `<canvas>` ambient wallpaper collection with 9 randomized, infinite ASCII scenes. Built with plain ES modules (no build step) so it can be deployed directly to GitHub Pages or imported selectively into any web app.
+Zero-dependency HTML5 `<canvas>` ambient wallpaper collection with 10 randomized, infinite ASCII scenes. Built with plain ES modules (no build step) so it can be deployed directly to GitHub Pages or imported selectively into any web app.
 
 ## Scenes
 
@@ -15,6 +15,7 @@ Zero-dependency HTML5 `<canvas>` ambient wallpaper collection with 9 randomized,
 | Sakura | `scenes/sakura.js` | Swirl | Tumbling petals with a light gust-swept bottom bed |
 | Meteor | `scenes/meteor.js` | Shower | Twinkling starfield with diagonal streaking meteors |
 | Koi Pond | `scenes/koi.js` | Pebble | Top-down jade pond with koi gliding under notched waterlilies & ripples |
+| Fireworks | `scenes/fireworks.js` | Launch | Random-color rising shells & peony/ring/willow/double bursts with ambient sky glow |
 
 ## Usage
 
