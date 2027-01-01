@@ -15,7 +15,7 @@ Zero-dependency HTML5 `<canvas>` ambient wallpaper collection with 10 randomized
 | Sakura | `scenes/sakura.js` | Swirl | Tumbling petals with a light gust-swept bottom bed |
 | Meteor | `scenes/meteor.js` | Shower | Twinkling starfield with diagonal streaking meteors |
 | Koi Pond | `scenes/koi.js` | Pebble | Top-down jade pond with koi gliding under notched waterlilies & ripples |
-| Fireworks | `scenes/fireworks.js` | Launch | Random-color rising shells & peony/ring/willow/double bursts with ambient sky glow |
+| Fireworks | `scenes/fireworks.js` | Launch | Random-color shells with 13 burst types (`peony`, `chrysanthemum`, `pistil`, `willow`, `palm`, `waterfall`, `brocade`, `ring`, `comet`, `crossette`, `multibreak`, `fish`, `dragonegg`), subtle sky glow, and sparse drifting stars |
 
 ## Usage
 
