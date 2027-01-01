@@ -10,20 +10,36 @@
 <body data-wallpaper-mode="fireflies">
   <div id="wallpaper-bg" aria-hidden="true"></div>
 
-  <div class="hud" role="region" aria-label="ASCII Animation Wallpaper controls">
-    <div id="mode-list" class="hud-group" role="group" aria-label="Scene mode"></div>
+  <div id="hud-wrap" class="hud-wrap">
+    <button
+      id="hud-tab"
+      class="hud-tab"
+      type="button"
+      aria-label="Toggle controls panel"
+      aria-expanded="true"
+      aria-controls="hud-panel"
+    >
+      <span class="hud-tab-bar" aria-hidden="true">
+        <span id="hud-chevron" class="hud-tab-chevron">›</span>
+        <span class="hud-tab-grip"></span>
+      </span>
+    </button>
 
-    <span class="hud-sep" aria-hidden="true"></span>
+    <div id="hud-panel" class="hud" role="region" aria-label="ASCII Animation Wallpaper controls">
+      <div id="mode-list" class="hud-group" role="group" aria-label="Scene mode"></div>
 
-    <button id="toggle-run" type="button">Pause</button>
-    <button id="toggle-color" type="button">Color: On</button>
+      <span class="hud-sep" aria-hidden="true"></span>
 
-    <label>
-      <span id="intensity-label" class="hud-dim">Swarm</span>
-      <input id="intensity" type="range" min="0.3" max="2.6" step="0.05" value="1.0" />
-    </label>
+      <button id="toggle-run" type="button">Pause</button>
+      <button id="toggle-color" type="button">Color: On</button>
 
-    <button id="trigger-action" type="button">Pulse</button>
+      <label>
+        <span id="intensity-label" class="hud-dim">Swarm</span>
+        <input id="intensity" type="range" min="0.3" max="2.6" step="0.05" value="1.0" />
+      </label>
+
+      <button id="trigger-action" type="button">Pulse</button>
+    </div>
   </div>
 
   <script type="module">
@@ -55,6 +71,62 @@
       intensity: 1.0,
       windStrength: 0.9,
       color: true,
+    });
+
+    const hudWrap = document.getElementById('hud-wrap');
+    const hudTab = document.getElementById('hud-tab');
+    const hudChevron = document.getElementById('hud-chevron');
+    const mobileQuery = window.matchMedia('(max-width: 768px)');
+    let isCollapsed = mobileQuery.matches;
+
+    function syncDrawer() {
+      hudWrap.classList.toggle('collapsed', isCollapsed);
+      hudWrap.classList.toggle('open-mobile', mobileQuery.matches && !isCollapsed);
+      hudTab.setAttribute('aria-expanded', String(!isCollapsed));
+      hudChevron.textContent = isCollapsed ? '‹' : '›';
+    }
+
+    hudTab.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      syncDrawer();
+    });
+
+    // Touch swipe on pull-tab / drawer (swipe left to open, right to close)
+    let touchStartX = null;
+    let touchStartY = null;
+    hudWrap.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    hudWrap.addEventListener('touchend', (e) => {
+      if (touchStartX === null || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+      touchStartX = null;
+      touchStartY = null;
+      if (Math.abs(dx) < 28 || dy > Math.abs(dx)) return;
+      if (dx < 0 && isCollapsed) {
+        isCollapsed = false;
+        syncDrawer();
+      } else if (dx > 0 && !isCollapsed) {
+        isCollapsed = true;
+        syncDrawer();
+      }
+    }, { passive: true });
+
+    // Close drawer when tapping outside on mobile
+    document.addEventListener('pointerdown', (e) => {
+      if (!mobileQuery.matches || isCollapsed) return;
+      if (!hudWrap.contains(e.target)) {
+        isCollapsed = true;
+        syncDrawer();
+      }
+    });
+
+    mobileQuery.addEventListener('change', (e) => {
+      isCollapsed = e.matches;
+      syncDrawer();
     });
 
     const modeButtons = modeList.querySelectorAll('button[data-mode]');
@@ -107,6 +179,7 @@
       wallpaper.trigger();
     });
 
+    syncDrawer();
     syncHud(wallpaper.getState().mode);
   </script>
 </body>
